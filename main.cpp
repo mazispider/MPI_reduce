@@ -18,17 +18,22 @@ float* init_rand(int32_t num_elements) {
 }
 //bug fix: if accumulated sum reaches 16777216.0f in float datatype, incrementing float number by 1 will be equal to 16777216 again and it will be stuck
 //here i've partition nums array to two almost equal length 
+//change memory access patern for better cpu locality and memory coherency
+// [1, 2,...]
+//+ | /
+// [3,        ]
 float mean(float* nums, int32_t num_elements) {
 	int partition = num_elements;
 	while (partition > 1) {
 		//if partition is odd we add it to first index 0 of num_elements array to be not left out
 		if (partition % 2 == 1) {
 			nums[0] += nums[partition - 1];
+			partition -= 1;
+		}
+		for (int32_t i = 0; i < partition; i+=2) {
+			nums[i/2] = nums[i] + nums[i+1];
 		}
 		partition /= 2;
-		for (int32_t i = 0; i < partition; i++) {
-			nums[i] += nums[i+ partition];
-		}
 	}
 	return nums[0] / num_elements;
 }
