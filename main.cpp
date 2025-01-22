@@ -16,7 +16,7 @@ float* init_rand(int32_t num_elements) {
 
 	return rand_nums;
 }
-//bug fix: if accumulated sum reaches 16777216.0f in float datatype incrementing float number by 1 will equal to 16777216 again and it will be stuck
+//bug fix: if accumulated sum reaches 16777216.0f in float datatype, incrementing float number by 1 will be equal to 16777216 again and it will be stuck
 //here i've partition nums array to two almost equal length 
 float mean(float* nums, int32_t num_elements) {
 	int partition = num_elements;
