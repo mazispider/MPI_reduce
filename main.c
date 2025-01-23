@@ -2,14 +2,14 @@
 #include <stdlib.h>
 #include <mpi.h>
 
-float* init_rand(int32_t num_elements) {
+float* init_rand(int num_elements) {
 	float* rand_nums = (float*)malloc(num_elements * sizeof(float));
 	if (rand_nums == NULL) {
 		fprintf(stderr, "init_rand memory allocatio failed");
 		exit(EXIT_FAILURE);
 	}
 	srand(time(NULL));
-	for (int32_t i = 0; i < num_elements; i++) {
+	for (int i = 0; i < num_elements; i++) {
 		rand_nums[i] = rand() / (float)RAND_MAX;
 	}
 
@@ -21,7 +21,7 @@ float* init_rand(int32_t num_elements) {
 // [1, 2,...]
 //+ | /
 // [3,        ]
-float mean(float* nums, int32_t num_elements) {
+float mean(float* nums, int num_elements) {
 	int partition = num_elements;
 	while (partition > 1) {
 		//if partition is odd we add it to first index 0 of num_elements array to be not left out
@@ -29,7 +29,7 @@ float mean(float* nums, int32_t num_elements) {
 			nums[0] += nums[partition - 1];
 			partition -= 1;
 		}
-		for (int32_t i = 0; i < partition; i+=2) {
+		for (int i = 0; i < partition; i+=2) {
 			nums[i/2] = nums[i] + nums[i+1];
 		}
 		partition /= 2;
@@ -45,10 +45,10 @@ int main(int argc, char** argv) {
 	int elements_per_proc = atoi(argv[1]);
 	MPI_Init(NULL, NULL);
 
-	int32_t root = 0;
-	int32_t world_size;
+	int root = 0;
+	int world_size;
 	MPI_Comm_size(MPI_COMM_WORLD, &world_size);
-	int32_t rank;
+	int rank;
 	MPI_Comm_rank(MPI_COMM_WORLD, &rank);
 
 	float* nums_per_proc = init_rand(elements_per_proc);
