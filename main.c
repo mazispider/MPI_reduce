@@ -59,7 +59,7 @@ int main(int argc, char** argv) {
 	MPI_Reduce(&mean_per_proc, &sum_means, 1, MPI_FLOAT, MPI_SUM, root, MPI_COMM_WORLD);
 
 	if (rank == root) {
-		printf("mean of %d elements using %d processors is %.12f", world_size * elements_per_proc, world_size, sum_means / world_size);
+		printf("mean of %d elements using %d processors is %.12f\n", world_size * elements_per_proc, world_size, sum_means / world_size);
 	}
 
 	free(nums_per_proc);
