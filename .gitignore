@@ -364,3 +364,4 @@ FodyWeavers.xsd
 
 MPI_reduce
 .vscode/settings.json
+.vscode/c_cpp_properties.json
