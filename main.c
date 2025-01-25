@@ -17,6 +17,7 @@ float* init_rand(int num_elements) {
 	return rand_nums;
 }
 //Kahan summation algorithm
+// this algorithm prevents floating point being stuck at 16777216.0f
 float mean(float* nums, int num_elements) {
 	float sum = 0.f;
 	float c = 0.f, y, t;
