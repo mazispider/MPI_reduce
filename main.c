@@ -15,26 +15,17 @@ float* init_rand(int num_elements) {
 
 	return rand_nums;
 }
-//bug fix: if accumulated sum reaches 16777216.0f in float datatype, incrementing float number by 1 will be equal to 16777216 again and it will be stuck
-//here i've partition nums array to two almost equal length 
-//change memory access patern for better cpu locality and memory coherency
-// [1, 2,...]
-//+ | /
-// [3,        ]
+//Kahan summation algorithm
 float mean(float* nums, int num_elements) {
-	int partition = num_elements;
-	while (partition > 1) {
-		//if partition is odd we add it to first index 0 of num_elements array to be not left out
-		if (partition % 2 == 1) {
-			nums[0] += nums[partition - 1];
-			partition -= 1;
-		}
-		for (int i = 0; i < partition; i+=2) {
-			nums[i/2] = nums[i] + nums[i+1];
-		}
-		partition /= 2;
+	float sum = 0.f;
+	float c = 0.f, y, t;
+	for(int i = 0; i < num_elements; i++){
+		y = nums[i] - c;
+		t = sum + y; 
+		c = (t - sum) - y;
+		sum = t;
 	}
-	return nums[0] / num_elements;
+	return sum / num_elements;
 }
 
 int main(int argc, char** argv) {
